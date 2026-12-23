@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP 卡牌对战</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3;
+    --muted:#8b949e; --accent:#f85149; --good:#3fb950; --warn:#d29922;
+    --blue:#58a6ff; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.5}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 16px 48px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  select,button{background:var(--panel);color:var(--text);border:1px solid var(--line);
+    border-radius:6px;padding:7px 12px;font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:#238636;border-color:#2ea043}
+  button.ghost{background:transparent}
+  button.danger{border-color:var(--accent);color:#ffb4ae;background:#2a1415}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .stat .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .stat .who{font-weight:600}
+  .hp{color:var(--good)} .hp.low{color:var(--accent)}
+  .bar-track{height:6px;background:#21262d;border-radius:3px;overflow:hidden;margin-top:6px}
+  .bar-fill{height:100%;background:var(--good);transition:width .2s}
+  .bar-fill.opp{background:var(--accent)}
+  .pressure{margin-top:6px;font-size:12px;color:var(--muted)}
+  .pressure b{color:var(--warn)} .pressure.over b{color:var(--accent)}
+  .board{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:10px;min-height:96px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+  .board-title{font-size:12px;color:var(--muted);margin:12px 0 6px;letter-spacing:.5px}
+  .card{width:228px;background:#1c2128;border:1px solid var(--line);border-radius:8px;
+    padding:8px;cursor:pointer;transition:.15s;position:relative;font-size:12px}
+  .card:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .card.selected{border-color:var(--accent);box-shadow:0 0 0 2px rgba(248,81,73,.35)}
+  .card.deployable,.card.targetable{border-color:var(--good);box-shadow:0 0 0 1px rgba(63,185,80,.25)}
+  .card.breach{border-color:var(--accent);box-shadow:0 0 0 1px rgba(248,81,73,.4)}
+  .card.unplayable{opacity:.5}
+  .card.library-card{cursor:default}
+  .card.library-card:hover{transform:none;border-color:var(--line)}
+  .card .card-head{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+  .card .name{font-weight:600;font-size:13px;line-height:1.3}
+  .card .cn{color:var(--muted);font-size:11px;margin-bottom:4px}
+  .type-badge{font-size:9px;padding:1px 5px;border-radius:3px;background:#21262d;color:var(--muted);white-space:nowrap}
+  .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:5px}
+  .stats-grid div{background:#141a21;border-radius:4px;padding:3px 2px;text-align:center}
+  .stats-grid b{display:block;font-size:12px;line-height:1.2}
+  .stats-grid span{display:block;font-size:9px;color:var(--muted)}
+  .effect-line{margin-top:6px;padding:5px 6px;border-left:2px solid var(--blue);
+    background:#141a21;font-size:11px;line-height:1.45}
+  .effect-name{color:var(--blue);font-weight:600}
+  .proto-badge{display:inline-block;margin-top:5px;font-size:10px;padding:2px 6px;border-radius:3px;
+    background:#2a1415;border:1px solid var(--accent);color:#ffb4ae}
+  .live-line{margin-top:5px;padding:4px 6px;border-radius:4px;background:#141a21;font-size:11px}
+  .live-line.bad{background:#2a1415;color:#ffb4ae}
+  .live-line.good{background:#12261c;color:#7ee2a8}
+  .mech-line{margin-top:6px;font-size:10px;color:#d8b4fe;font-style:italic;line-height:1.45}
+  .sentries{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .sentry-chip{background:#1c2128;border:1px dashed var(--line);border-radius:6px;padding:4px 8px;
+    font-size:11px;color:var(--muted)}
+  .sentry-chip button{padding:0 5px;font-size:11px;margin-left:4px}
+  .counter-line{margin-top:4px;font-size:10px;color:var(--purple)}
+  .card .flavor{margin-top:6px;font-size:10px;color:var(--muted);font-style:italic;line-height:1.4}
+  .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+  .tag{font-size:9px;padding:1px 5px;border-radius:3px;background:#21262d;color:var(--muted)}
+  .tag.ket{border:1px solid var(--accent)}
+  .tag.safe{border:1px solid var(--good)}
+  .tag.euc{border:1px solid var(--warn)}
+  .tag.tha{border:1px solid var(--purple)}
+  .card.back{background:repeating-linear-gradient(45deg,#161b22,#161b22 6px,#1c2128 6px,#1c2128 12px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);min-height:150px}
+  .card.back .back-note{font-size:10px;max-width:180px;text-align:center;margin-top:6px;line-height:1.4}
+  .hand{display:flex;gap:10px;flex-wrap:wrap}
+  .log{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:10px;height:300px;overflow-y:auto;font-size:12px;color:var(--muted)}
+  .log .line{padding:1px 0}
+  .log .line b{color:var(--text)}
+  .msg{min-height:20px;color:var(--warn);font-size:13px;margin:8px 0;white-space:pre-wrap}
+  .result{font-size:16px;font-weight:600;margin:10px 0}
+  .result.win{color:var(--good)} .result.lose{color:var(--accent)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .split{display:grid;grid-template-columns:1.75fr 1fr;gap:16px}
+  @media(max-width:980px){.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+  /* 悬浮详情 */
+  #tooltip{position:fixed;z-index:100;pointer-events:none;display:none;
+    max-width:320px;background:#0f1419;border:1px solid var(--line);border-radius:8px;
+    padding:10px 12px;font-size:12px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+  #tooltip .tip-name{font-weight:600;font-size:13px}
+  #tooltip .tip-meta{color:var(--muted);font-size:11px;margin:3px 0}
+  #tooltip .tip-eff{color:var(--text);margin:5px 0;line-height:1.5}
+  #tooltip .tip-tags{color:var(--muted);font-size:10px;margin-top:4px}
+  #tooltip .tip-flavor{color:var(--muted);font-style:italic;margin-top:5px;font-size:11px}
+  /* 弹窗 */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;
+    align-items:center;justify-content:center;z-index:50;padding:20px}
+  .overlay.open{display:flex}
+  .modal{background:#161b22;border:1px solid var(--line);border-radius:10px;
+    max-width:1100px;width:100%;max-height:88vh;overflow:auto;padding:18px}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .modal-head h2{margin:0;font-size:18px}
+  .modal .muted{color:var(--muted);font-size:12px}
+  .detail-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+  .detail-stats div{background:#141a21;border-radius:6px;padding:8px;text-align:center}
+  .detail-stats b{display:block;font-size:16px}
+  .detail-stats span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .detail-effect{background:#141a21;border-left:3px solid var(--blue);padding:10px 12px;
+    border-radius:4px;margin:10px 0;line-height:1.6}
+  .detail-line{font-size:12px;color:var(--muted);margin:6px 0;line-height:1.6}
+  .detail-flavor{font-style:italic;color:var(--muted);margin:12px 0;line-height:1.6}
+  .detail-actions{display:flex;gap:8px;margin-top:14px}
+  .lib-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .lib-filters input{background:#0d1117;border:1px solid var(--line);border-radius:6px;
+    color:var(--text);padding:7px 10px;font-size:13px;min-width:200px}
+  .lib-filters button.active{border-color:var(--blue);color:var(--blue)}
+  .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:10px}
+  .rules-body{font-size:13px;line-height:1.75}
+  .rules-body h3{font-size:15px;margin:16px 0 6px}
+  .rules-body ul{padding-left:20px;margin:6px 0}
+  .rules-body code{background:#21262d;padding:1px 5px;border-radius:3px;font-size:12px}
+  .rules-body .special{background:#141a21;border-left:3px solid var(--warn);padding:8px 12px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SCP 卡牌对战</h1>
+  <div class="sub">收容压力 &gt; 收容容量 → K 级情景（即输）· 强即危险 · 点击卡牌查看完整机制</div>
+
+  <div class="bar">
+    <select id="style">
+      <option value="balanced">AI：均衡</option>
+      <option value="conservative">AI：保守</option>
+      <option value="aggressive">AI：激进</option>
+    </select>
+    <button class="primary" id="newBtn">新开一局</button>
+    <button id="endBtn">结束回合</button>
+    <button id="libBtn">卡牌图鉴</button>
+    <button id="rulesBtn">玩法说明 / D 级人员用法</button>
+    <span class="hint" id="turnInfo"></span>
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="stats">
+        <div class="stat" id="meStat"></div>
+        <div class="stat" id="oppStat"></div>
+      </div>
+
+      <div class="board-title">对手场上（背面朝下的异常需要 D 级人员揭示；鼠标悬停可看已揭示卡的详情）</div>
+      <div class="board" id="oppBoard"></div>
+
+      <div class="board-title">你的场上（点击查看详情 / 废除）</div>
+      <div class="board" id="meBoard"></div>
+
+      <div class="board-title">你的看守人员（D 级哨位，不占收容位；目视看守型异常需要他们盯着）</div>
+      <div class="board sentries" id="meSentries"></div>
+
+      <div class="board-title">你的手牌（点击部署；反制牌与 D 级人员需再点击对手场上的目标）</div>
+      <div class="hand" id="hand"></div>
+
+      <div class="msg" id="msg"></div>
+      <div class="result" id="result"></div>
+    </div>
+
+    <div>
+      <div class="board-title">战斗日志</div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</div>
+
+<div id="tooltip"></div>
+
+<!-- 单卡详情弹窗 -->
+<div class="overlay" id="cardOverlay">
+  <div class="modal" id="cardModal" style="max-width:620px"></div>
+</div>
+
+<!-- 卡牌图鉴 -->
+<div class="overlay" id="libraryOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>卡牌图鉴</h2>
+        <div class="muted" id="libCount"></div>
+      </div>
+      <button class="ghost" id="libClose">关闭</button>
+    </div>
+    <div class="rules-body" style="margin-bottom:12px;color:var(--muted)">
+      费用用每回合的行动点支付；维持成本在回合开始时扣除；收容压力 = 场上所有异常的 hazard 之和，回合结束时压力 &gt; 容量即判负。
+    </div>
+    <div class="lib-filters" id="libFilters"></div>
+    <div class="lib-grid" id="libGrid"></div>
+  </div>
+</div>
+
+<!-- 玩法说明 -->
+<div class="overlay" id="rulesOverlay">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-head">
+      <h2>玩法说明</h2>
+      <button class="ghost" id="rulesClose">关闭</button>
+    </div>
+    <div class="rules-body">
+      <h3>基本资源</h3>
+      <ul>
+        <li><b>收容容量</b>：你的血量与维持成本来源，初始 20，每回合开始回复 2（不超过上限；上限可能被 SCP-106 永久腐蚀）。</li>
+        <li><b>行动点</b>：每回合重置为 5，专门用于支付卡牌的费用。</li>
+        <li><b>收容压力</b>：按场上异常的<b>收容实况</b>折算之和（不是卡面基础值）。回合结束时若压力 &gt; 当前容量，立刻触发 K 级情景判负。</li>
+        <li><b>收容位</b>：场上最多 3 个异常；另有最多 3 个<b>看守哨位</b>（D 级人员，不占收容位）。</li>
+        <li><b>抽牌</b>：每回合抽 2 张；牌库采用保底构建，必含 5 张 D 级人员。</li>
+      </ul>
+
+      <h3>专属收容协议（核心）</h3>
+      <p>每张异常都有自己的协议，卡面红色「协议」徽章就是它，悬停/点击可查看由引擎数值生成的完整说明。关键几条：</p>
+      <ul>
+        <li><b>目视看守</b>（SCP-173 / 096）：必须有哨位或带【眼】标签的异常盯着。盯住 → 零伤害、压力记 0；失守 → 每回合扑向对手设施，失效等级递增、压力滚雪球。SCP-096 被 D 级人员看见真容会立刻报复 6 点——翻它的牌是双刃剑。</li>
+        <li><b>适应增殖</b>（SCP-682）：反制对它无效，还会 +1 适应（压力与伤害同步上涨）；它打不死，只能拖着或干脆别碰。</li>
+        <li><b>相位游荡</b>（SCP-106）：潜行/显形交替。潜行时免疫反制、零输出并拖走对手一名看守；显形时输出并<b>永久腐蚀对手容量上限</b>。</li>
+        <li><b>封印倒数</b>（SCP-2317）：每回合剥落一道封印，可花 2 行动点加固。归零时双向毁灭（对手 12 / 自己 6）。</li>
+        <li><b>必然降临</b>（SCP-2935）：不可拦截的 6 回合倒计时，归零<b>双方各 12 点</b>——这是同归于尽的日程表。</li>
+        <li><b>不可描述</b>（SCP-055 / 2521）：免疫揭示与反制，代价是每回合自伤。</li>
+        <li><b>其余协议</b>：瘟疫医师（感染标签增益）、疫情扩散、仿制增殖、神庇（替队友挡反制）、无限空间（吞对手手牌）、网络渗透（对反制加收行动点）、恐慌扩散（逼看守离岗）、附身（策反看守）、强制命令、物质转化、末日预案（离场失去庇护）、兴奋剂、一次性。</li>
+      </ul>
+
+      <h3>D 级人员的两种用途</h3>
+      <div class="special">
+        <ol>
+          <li><b>揭示</b>：点击手牌中的 D 级人员 → 点击对手场上高亮的【■ 未知异常】。翻开后双方可见详情；目标实况压力 ≥ 3 会反噬你；SCP-096 会报复；不可描述的异常拒绝被揭示。</li>
+          <li><b>指派为看守</b>：点击 D 级人员后选「② 指派为己方看守哨位」→ 点击你场上高亮的看守型异常。哨位被 106 拖走、被 035 策反、被 3000 吓跑时，对应异常立刻失效。用「调离」按钮可主动撤回。</li>
+        </ol>
+      </div>
+
+      <h3>其他卡牌操作</h3>
+      <ul>
+        <li><b>部署异常</b>：点击手牌中的异常 / Thaumiel 牌，支付费用后放到自己场上，背面朝下。</li>
+        <li><b>反制牌</b>：先点反制牌，再点对手场上高亮目标。目标必须带有 <code>counters</code> 中的标签；命中后目标离场。适应 / 不可描述 / 潜行中的异常<b>免疫反制</b>（牌仍会被消耗）。</li>
+        <li><b>废除 / 调离</b>：点击己方场上卡打开详情可「废除」（支付一半维持容量）；看守哨位点「✕」调离。</li>
+        <li><b>回合结束</b>：协议 tick（看守失效、封印剥落、扩散、倒计时……）在回合结束时统一结算。</li>
+      </ul>
+
+      <h3>胜利与失败</h3>
+      <ul>
+        <li>对手收容容量归零：你赢。</li>
+        <li>你的容量归零：你输。</li>
+        <li>回合结束时你的压力 &gt; 容量：你输（K 级情景）。</li>
+        <li>达到 60 回合仍未分胜负：当前结束回合的一方收容失败。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+let state = null;
+let selectedHand = null;
+let selectedMode = null;   // 'reveal' | 'watch'
+let libraryCards = [];
+let libraryLoaded = false;
+let libraryFilter = 'all';
+let librarySearch = '';
+
+const $ = id => document.getElementById(id);
+
+const TAG_NAMES = {
+  physical:'物理', unkillable:'不死', biological:'生物', triggered:'触发',
+  intelligent:'智慧', benign:'无害', temporal:'时间', corrosive:'腐蚀',
+  memetic:'模因', cognitive:'认知', medical:'医疗', utility:'工具',
+  antimemetic:'逆模因', spatial:'空间', apocalyptic:'末日',
+  reality_warper:'现实扭曲', narrative:'叙事', parasitic:'寄生',
+  regenerative:'再生', personnel:'人员', expendable:'消耗品',
+  equipment:'装备', thaumiel:'Thaumiel', reset:'重启',
+  'anti-reality':'反现实', 'anti-memetic':'反模因', 'anti-physical':'反物理'
+  , infectious:'传染', virus:'病毒', digital:'数字', technological:'科技',
+  mimic:'拟态', extradimensional:'异维度', mechanical:'机械',
+  'anti-temporal':'反时间', 'anti-narrative':'反叙事'
+};
+
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function tagLabel(tag){ return TAG_NAMES[tag] || tag; }
+
+async function getJSON(path){
+  const res = await fetch(path);
+  return res.json();
+}
+
+async function postJSON(path, body){
+  const res = await fetch(path, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(body || {})
+  });
+  return res.json();
+}
+
+async function loadState(){
+  const data = await getJSON('/api/state');
+  state = data.state;
+  render();
+}
+
+function classTag(oc){
+  const m = {Keter:'ket', Safe:'safe', Euclid:'euc', Thaumiel:'tha'};
+  return m[oc] || '';
+}
+
+function renderStat(p, isMe){
+  const cap = p.integrity_cap || state.max_integrity;
+  const pct = Math.max(0, Math.min(100, p.integrity / cap * 100));
+  const over = p.pressure > p.integrity;
+  return `
+    <div class="row">
+      <span class="who">${isMe ? '你' : '对手'} · ${esc(p.name)}</span>
+      <span class="hp ${p.integrity <= 6 ? 'low' : ''}">容量 ${p.integrity}/${cap}${cap < state.max_integrity ? ' ⟵ 腐蚀' : ''}</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill ${isMe ? '' : 'opp'}" style="width:${pct}%"></div></div>
+    <div class="pressure ${over ? 'over' : ''}">
+      收容压力 <b>${p.pressure}</b> ${over ? ' ⟶ 超出容量！' : ''}
+      ${isMe ? ` · 行动点 ${p.ap}/${state.max_ap} · 看守 ${(p.sentries || []).length}/${p.sentry_cap || state.max_sentries}${(p.eyes_pool||0) ? ` (眼豆代看 ${p.eyes_pool})` : ''}` : ` · 手牌 ${p.hand_count}`}
+      · 牌库 ${p.deck} · 弃牌 ${p.discard}
+    </div>`;
+}
+
+function liveLine(c){
+  if (c.status == null && c.live_hazard == null) return '';
+  const bad = c.status && (c.status.includes('失效') || c.immune_counter);
+  const good = c.status && (c.status.includes('已压制') || c.status.includes('剩余封印'));
+  const parts = [];
+  if (c.live_hazard != null && c.live_hazard !== c.hazard) {
+    parts.push(`实况压力 ${c.live_hazard}` + (c.live_hazard !== c.hazard ? `（基础 ${c.hazard}）` : ''));
+  }
+  if (c.live_power != null) parts.push(`伤害 ${c.live_power}`);
+  if (c.status) parts.push(c.status);
+  if (!parts.length) return '';
+  const cls = bad ? 'bad' : good ? 'good' : '';
+  return `<div class="live-line ${cls}">${parts.map(esc).join(' · ')}</div>`;
+}
+
+function cardHtml(c, opts={}){
+  const {kind='', selected=false, targetable=false, showFlavor=false} = opts;
+  if (c.hidden) {
+    return `<div class="card back ${targetable ? 'targetable' : ''}"
+        data-kind="${kind}" data-index="${c.index}">
+      <span>■ 未知异常</span>
+      <span class="back-note">${esc(c.note || '背面朝下的异常，需要 D 级人员揭示')}</span>
+    </div>`;
+  }
+  const oc = c.object_class || '';
+  const isHand = kind === 'hand';
+  const playable = !isHand || c.cost <= state.me.ap;
+  const breaching = !isHand && c.status && c.status.includes('失效');
+  const cls = [
+    'card',
+    isHand ? 'playable' : '',
+    selected ? 'selected' : '',
+    targetable ? 'targetable' : '',
+    breaching ? 'breach' : '',
+    (isHand && !playable) ? 'unplayable' : '',
+    kind === 'library' ? 'library-card' : ''
+  ].filter(Boolean).join(' ');
+
+  const counters = (c.counters && c.counters.length)
+    ? `<div class="counter-line">克制标签：${c.counters.map(t => esc(tagLabel(t)) + '（' + esc(t) + '）').join('、')}</div>`
+    : '';
+  const badge = c.containment_name
+    ? `<span class="proto-badge">协议 · ${esc(c.containment_name)}</span>` : '';
+  const live = isHand ? '' : liveLine(c);
+  const showFull = isHand || kind === 'library';
+  const mech = (showFull && c.mechanic) ? `<div class="mech-line">“${esc(c.mechanic)}”</div>` : '';
+
+  return `<div class="${cls}" data-kind="${kind}" data-index="${c.index}">
+    <div class="card-head">
+      <div>
+        <div class="name">${esc(c.name)}</div>
+        <div class="cn">${esc(c.cn_name)}</div>
+      </div>
+      <span class="type-badge">${esc(c.card_type_name)}</span>
+    </div>
+    <div class="tags">
+      <span class="tag ${classTag(oc)}">${esc(oc)}</span>
+      ${c.tags.map(t => `<span class="tag">${esc(tagLabel(t))}</span>`).join('')}
+      ${badge}
+    </div>
+    <div class="stats-grid">
+      <div><b>${c.cost}</b><span>费用</span></div>
+      <div><b>${c.upkeep}</b><span>维持</span></div>
+      <div><b>${c.hazard}</b><span>压力</span></div>
+      <div><b>${esc(c.scope)}</b><span>范围 ${c.scope_val}</span></div>
+      <div><b>${esc(c.intensity)}</b><span>强度 ${c.intensity_val}</span></div>
+    </div>
+    ${live}
+    ${isHand || kind === 'library' ? `<div class="effect-line">${esc(c.effect_text).replace(/\n/g, '<br>')}</div>` : ''}
+    ${mech}
+    ${counters}
+    ${showFlavor && c.flavor ? `<div class="flavor">“${esc(c.flavor)}”</div>` : ''}
+  </div>`;
+}
+
+function findCardFromEl(el){
+  const kind = el.dataset.kind;
+  const idx = parseInt(el.dataset.index);
+  if (kind === 'hand' && state) return state.me.hand[idx];
+  if (kind === 'meBoard' && state) return state.me.board[idx];
+  if (kind === 'oppTarget' && state) return state.opp.board[idx];
+  if (kind === 'library') return libraryCards[idx];
+  return null;
+}
+
+function tipHtml(c){
+  if (c.hidden) {
+    return `<div class="tip-name">■ 未知异常</div>
+      <div class="tip-meta">${esc(c.note || '背面朝下，需用 D 级人员揭示')}</div>`;
+  }
+  const counters = (c.counters && c.counters.length)
+    ? `<div class="tip-tags" style="color:var(--purple)">克制标签：${c.counters.map(t => esc(tagLabel(t))).join('、')}</div>`
+    : '';
+  const proto = c.containment_name
+    ? `<div class="tip-meta" style="color:var(--accent)">专属协议：${esc(c.containment_name)}${c.status ? ' · ' + esc(c.status) : ''}</div>` : '';
+  return `<div class="tip-name">${esc(c.name)} <span style="color:var(--muted)">${esc(c.cn_name)}</span></div>
+    <div class="tip-meta">${esc(c.card_type_name)} · ${esc(c.object_class)} · 费用 ${c.cost} · 维持 ${c.upkeep} · 压力 ${c.live_hazard ?? c.hazard}</div>
+    ${proto}
+    <div class="tip-eff">${esc(c.effect_text).replace(/\n/g, '<br>')}</div>
+    ${c.mechanic ? `<div class="tip-flavor" style="color:#d8b4fe">“${esc(c.mechanic)}”</div>` : ''}
+    ${counters}
+    <div class="tip-tags">标签：${c.tags.map(t => esc(tagLabel(t)) + '（' + esc(t) + '）').join(' · ')}</div>
+    ${c.flavor ? `<div class="tip-flavor">“${esc(c.flavor)}”</div>` : ''}`;
+}
+
+function render(){
+  if (!state) return;
+
+  $('turnInfo').textContent = `回合 ${state.turn} / ${state.turn_limit}`;
+  if (state.card_count) $('libBtn').textContent = `卡牌图鉴（${state.card_count} 张）`;
+  $('meStat').innerHTML = renderStat(state.me, true);
+  $('oppStat').innerHTML = renderStat(state.opp, false);
+
+  const kind = selectedKind();          // 'reveal' | 'watch' | 'counter' | 'deploy' | null
+
+  $('oppBoard').innerHTML = state.opp.board.length
+    ? state.opp.board.map(c => {
+        let targetable = false;
+        if (kind === 'counter') targetable = !c.immune_counter;
+        if (kind === 'reveal') targetable = c.hidden && !c.immune_reveal;
+        return cardHtml(c, {kind:'oppTarget', targetable});
+      }).join('')
+    : `<span class="hint">（空）</span>`;
+
+  $('meBoard').innerHTML = state.me.board.length
+    ? state.me.board.map(c => {
+        const targetable = kind === 'watch' && (state.me.watch_targets || []).includes(c.index);
+        return cardHtml(c, {kind:'meBoard', targetable});
+      }).join('')
+    : `<span class="hint">（空）</span>`;
+
+  const posts = state.me.sentries || [];
+  $('meSentries').innerHTML = posts.length
+    ? posts.map(s =>
+        `<span class="sentry-chip" data-kind="sentry" data-index="${s.index}">👁 ${esc(s.name)} → 看管 ${esc(s.watching)}` +
+        `<button class="ghost" data-sentry-leave="${s.index}" title="调离这名看守">✕</button></span>`).join('')
+    : `<span class="hint">（没有看守哨位。部署【目视看守】型异常后，用 D 级人员盯防它——否则它会去找别人。）</span>`;
+
+  $('hand').innerHTML = state.me.hand.map(c => {
+    const sel = selectedHand === c.index;
+    return cardHtml(c, {kind:'hand', selected:sel});
+  }).join('');
+
+  const log = $('log');
+  log.innerHTML = state.log.map(e =>
+    `<div class="line">T${e.turn} <b>${esc(e.actor)}</b> ${esc(e.text)}</div>`
+  ).join('');
+  log.scrollTop = log.scrollHeight;
+
+  const res = $('result');
+  if (state.winner !== null){
+    res.className = 'result ' + (state.winner === 0 ? 'win' : 'lose');
+    res.textContent = (state.winner === 0 ? '✓ 你赢了：' : '✗ 你输了：') + state.end_reason;
+    $('endBtn').disabled = true;
+  } else {
+    res.textContent = '';
+    res.className = 'result';
+    $('endBtn').disabled = false;
+  }
+}
+
+function selectedKind(){
+  if (selectedHand === null || !state) return null;
+  const c = state.me.hand[selectedHand];
+  if (!c) return null;
+  if (c.card_type === 'counter') return 'counter';
+  if (c.card_type === 'personnel') return selectedMode || 'reveal';
+  return 'deploy';
+}
+
+function selectHand(index){
+  if (!state) return;
+  const c = state.me.hand[index];
+  if (!c) return;
+  if (selectedHand === index){
+    selectedHand = null;
+    selectedMode = null;
+    $('msg').textContent = '';
+    render();
+    return;
+  }
+
+  if (c.card_type === 'counter'){
+    selectedHand = index;
+    selectedMode = null;
+    const cs = (c.counters || []).map(tagLabel).join('、');
+    const cost = (state.me.counter_cost || {})[c.id];
+    const tax = cost && cost > c.cost ? `（对手的网络渗透额外收 ${cost - c.cost} 行动点）` : '';
+    $('msg').textContent = `已选中 ${c.name}：请点击对手场上高亮的目标异常。可克制标签：${cs}${tax}。注意：适应增殖 / 不可描述 / 潜行中的异常对反制免疫。`;
+    render();
+    return;
+  }
+
+  if (c.card_type === 'personnel'){
+    const watchable = state.me.watch_targets || [];
+    const revealable = (state.me.reveal_targets || []).length;
+    if (!watchable.length && !revealable){
+      $('msg').textContent = '✗ 这张 D 级人员无处可去：对手没有可揭示的背面异常，你也没有需要看护的看守型异常。';
+      selectedHand = null; selectedMode = null;
+      render();
+      return;
+    }
+    selectedHand = index;
+    if (watchable.length && !revealable){
+      selectedMode = 'watch';
+      $('msg').textContent = '已选中 D 级人员：点击你场上高亮的【目视看守】型异常，指派 TA 盯防（不占收容位）。';
+    } else if (revealable && !watchable.length){
+      selectedMode = 'reveal';
+      $('msg').textContent = '已选中 D 级人员：点击对手场上任意【■ 未知异常】揭示。目标压力 ≥ 3 会反噬；【羞涩的人】被看见会报复；不可描述的异常会拒绝揭示。';
+    } else {
+      selectedMode = null;
+      $('msg').innerHTML = '已选中 D 级人员——TA 有两种用途： ' +
+        '<button id="modeReveal">① 揭示对手背面异常</button> ' +
+        '<button id="modeWatch">② 指派为己方看守哨位</button>';
+      const r = $('modeReveal'), w = $('modeWatch');
+      if (r) r.onclick = () => { selectedMode = 'reveal'; $('msg').textContent = '点击对手场上的【■ 未知异常】进行揭示。'; render(); };
+      if (w) w.onclick = () => { selectedMode = 'watch'; $('msg').textContent = '点击你场上高亮的【目视看守】型异常，指派哨位。'; render(); };
+    }
+    render();
+    return;
+  }
+
+  playCard(index, null);
+}
+
+async function playCard(handIndex, target){
+  const isWatch = selectedKind() === 'watch';
+  const data = isWatch
+    ? await postJSON('/api/watch', {hand: handIndex, board: target})
+    : await postJSON('/api/play', {hand: handIndex, target: target});
+  if (!data.ok){
+    $('msg').textContent = '✗ ' + data.error;
+    state = data.state;
+    selectedHand = null;
+    selectedMode = null;
+    render();
+    return;
+  }
+  $('msg').textContent = '';
+  state = data.state;
+  selectedHand = null;
+  selectedMode = null;
+  render();
+}
+
+async function dec(index){
+  const data = await postJSON('/api/dec', {index: index});
+  if (!data.ok) $('msg').textContent = '✗ ' + data.error;
+  else $('msg').textContent = '';
+  state = data.state;
+  selectedHand = null;
+  closeCardModal();
+  render();
+}
+
+async function reseal(index){
+  const data = await postJSON('/api/reseal', {index: index});
+  if (!data.ok) $('msg').textContent = '✗ ' + data.error;
+  state = data.state;
+  closeCardModal();
+  render();
+}
+
+/* ---------- 单卡详情 ---------- */
+function openCardModal(c, opts={}){
+  if (!c) return;
+  let html;
+  if (c.hidden){
+    html = `<div class="modal-head"><h2>■ 未知异常</h2><button class="ghost" data-close>关闭</button></div>
+      <div class="detail-line">${esc(c.note || '背面朝下的异常，需要 D 级人员揭示。')}</div>`;
+  } else {
+    const counters = (c.counters && c.counters.length)
+      ? `<div class="detail-line">克制标签：${c.counters.map(t => esc(tagLabel(t)) + '（' + esc(t) + '）').join('、')}</div>`
+      : '';
+    const live = (c.live_hazard != null)
+      ? `<div class="detail-effect" style="border-left-color:${c.status && c.status.includes('失效') ? 'var(--accent)' : 'var(--good)'}">
+           <b>当前收容实况</b><br>
+           压力 ${c.live_hazard}（基础 ${c.hazard}） · 伤害 ${c.live_power}
+           ${c.status ? '<br>' + esc(c.status) : ''}
+           ${c.watch_need ? `<br>D级看护 ${c.watchers}/${c.watch_need}（另由【眼】异常盯防 ${c.eyes}）` : ''}
+           ${c.immune_counter ? '<br>⛔ 当前状态下反制牌对它无效' : ''}
+           ${c.immune_reveal ? '<br>⛔ 无法被揭示' : ''}
+         </div>` : '';
+    const protoLine = c.containment_name
+      ? `<div class="detail-line"><span class="proto-badge">专属收容协议 · ${esc(c.containment_name)}</span></div>` : '';
+    const mech = c.mechanic ? `<div class="detail-line" style="color:#d8b4fe;font-style:italic">“${esc(c.mechanic)}”</div>` : '';
+    const decBtn = opts.canDec
+      ? `<div class="detail-actions"><button class="danger" id="modalDecBtn">废除该异常（立即移除，支付 ${Math.max(1, Math.floor(c.upkeep / 2))} 点容量）</button></div>`
+      : '';
+    const resealBtn = (opts.canDec && c.containment === 'seals')
+      ? `<button id="modalResealBtn">加固封印（支付 ${c.reseal_cost} 行动点，封印 +1）</button>` : '';
+    const actions = (decBtn || resealBtn)
+      ? `<div class="detail-actions">${decBtn}${resealBtn}</div>` : '';
+    html = `<div class="modal-head">
+        <div>
+          <h2>${esc(c.name)} <span class="muted">${esc(c.cn_name)}</span></h2>
+          <div class="muted">${esc(c.card_type_name)} · ${esc(c.object_class)}</div>
+        </div>
+        <button class="ghost" data-close>关闭</button>
+      </div>
+      <div class="detail-stats">
+        <div><b>${c.cost}</b><span>费用（行动点）</span></div>
+        <div><b>${c.upkeep}</b><span>维持（每回合容量）</span></div>
+        <div><b>${c.hazard}</b><span>收容压力</span></div>
+        <div><b>${esc(c.scope)} (${c.scope_val})</b><span>影响范围</span></div>
+        <div><b>${esc(c.intensity)} (${c.intensity_val})</b><span>效果强度</span></div>
+      </div>
+      ${live}
+      ${protoLine}
+      <div class="detail-effect">${esc(c.effect_text).replace(/\n/g, '<br>')}</div>
+      ${mech}
+      ${counters}
+      <div class="detail-line">标签：${c.tags.map(t => esc(tagLabel(t)) + '（' + esc(t) + '）').join(' · ')}</div>
+      <div class="detail-line">规则说明：压力按【收容实况】计算——被完全压制的看守型异常压力记 0，失效 / 适应 / 扩散会逐回合加压。维持成本在每回合开始时从容量扣除；回合结束时压力 &gt; 容量即触发 K 级情景。</div>
+      <div class="detail-flavor">“${esc(c.flavor)}”</div>
+      ${actions}`;
+  }
+  $('cardModal').innerHTML = html;
+  $('cardOverlay').classList.add('open');
+  const closeBtn = $('cardModal').querySelector('[data-close]');
+  if (closeBtn) closeBtn.onclick = closeCardModal;
+  const decBtn = $('cardModal').querySelector('#modalDecBtn');
+  if (decBtn) decBtn.onclick = () => dec(c.index);
+  const resealBtn = $('cardModal').querySelector('#modalResealBtn');
+  if (resealBtn) resealBtn.onclick = () => reseal(c.index);
+}
+
+function closeCardModal(){
+  $('cardOverlay').classList.remove('open');
+}
+
+/* ---------- 卡牌图鉴 ---------- */
+function openLibrary(){
+  $('libraryOverlay').classList.add('open');
+  if (!libraryLoaded){
+    loadLibrary();
+  } else {
+    renderLibrary();
+  }
+}
+
+async function loadLibrary(){
+  const data = await getJSON('/api/cards');
+  libraryCards = data.cards || [];
+  libraryLoaded = true;
+  renderLibrary();
+}
+
+function renderLibrary(){
+  const filters = [
+    ['all','全部'], ['anomaly','异常'], ['thaumiel','Thaumiel'],
+    ['counter','反制'], ['personnel','人员']
+  ];
+  $('libFilters').innerHTML = filters.map(([k, label]) =>
+    `<button class="${libraryFilter === k ? 'active' : ''}" data-filter="${k}">${label}</button>`
+  ).join('') + `<input id="libSearch" placeholder="搜索名称 / 机制 / 标签…" value="${esc(librarySearch)}">`;
+
+  const q = librarySearch.trim().toLowerCase();
+  const list = libraryCards.filter(c => {
+    if (libraryFilter !== 'all' && c.card_type !== libraryFilter) return false;
+    if (!q) return true;
+    const hay = [c.id, c.name, c.cn_name, c.effect_name, c.effect_text, c.object_class,
+      c.containment_name, c.mechanic, ...c.tags, ...(c.counters || [])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  $('libCount').textContent = `共 ${libraryCards.length} 张，当前显示 ${list.length} 张`;
+  $('libGrid').innerHTML = list.length
+    ? list.map(c => cardHtml(c, {kind:'library', showFlavor:true})).join('')
+    : `<div class="hint">没有符合条件的卡牌。</div>`;
+}
+
+function closeLibrary(){
+  $('libraryOverlay').classList.remove('open');
+}
+
+/* ---------- 事件绑定 ---------- */
+$('hand').addEventListener('click', e => {
+  const el = e.target.closest('[data-kind="hand"]');
+  if (!el) return;
+  selectHand(parseInt(el.dataset.index));
+});
+
+$('oppBoard').addEventListener('click', e => {
+  const el = e.target.closest('[data-kind="oppTarget"]');
+  if (!el) return;
+  const idx = parseInt(el.dataset.index);
+  if (selectedHand === null){
+    const c = state.opp.board[idx];
+    if (c) openCardModal(c);
+    return;
+  }
+  playCard(selectedHand, idx);
+});
+
+$('meBoard').addEventListener('click', e => {
+  const el = e.target.closest('[data-kind="meBoard"]');
+  if (!el) return;
+  const idx = parseInt(el.dataset.index);
+  if (selectedKind() === 'watch' && selectedHand !== null){
+    playCard(selectedHand, idx);
+    return;
+  }
+  const c = state.me.board[parseInt(el.dataset.index)];
+  if (c) openCardModal(c, {canDec:true});
+});
+
+$('meSentries').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-sentry-leave]');
+  if (!btn) return;
+  const si = parseInt(btn.dataset.sentryLeave);
+  const boardLen = state.me.board.length;
+  const data = await postJSON('/api/dec', {index: boardLen + si});
+  if (!data.ok) $('msg').textContent = '✗ ' + data.error;
+  state = data.state;
+  render();
+});
+
+$('endBtn').addEventListener('click', async () => {
+  $('msg').textContent = '';
+  const data = await postJSON('/api/end', {});
+  state = data.state;
+  selectedHand = null;
+  render();
+});
+
+$('newBtn').addEventListener('click', async () => {
+  selectedHand = null;
+  $('msg').textContent = '';
+  const data = await postJSON('/api/new', {style: $('style').value});
+  state = data.state;
+  render();
+});
+
+$('libBtn').addEventListener('click', openLibrary);
+$('libClose').addEventListener('click', closeLibrary);
+$('rulesBtn').addEventListener('click', () => $('rulesOverlay').classList.add('open'));
+$('rulesClose').addEventListener('click', () => $('rulesOverlay').classList.remove('open'));
+
+$('libraryOverlay').addEventListener('click', e => {
+  if (e.target === $('libraryOverlay')) closeLibrary();
+});
+$('rulesOverlay').addEventListener('click', e => {
+  if (e.target === $('rulesOverlay')) $('rulesOverlay').classList.remove('open');
+});
+$('cardOverlay').addEventListener('click', e => {
+  if (e.target === $('cardOverlay')) closeCardModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    closeCardModal();
+    closeLibrary();
+    $('rulesOverlay').classList.remove('open');
+  }
+});
+
+/* 图鉴筛选事件 */
+$('libraryOverlay').addEventListener('click', e => {
+  const btn = e.target.closest('[data-filter]');
+  if (!btn) return;
+  libraryFilter = btn.dataset.filter;
+  renderLibrary();
+});
+$('libraryOverlay').addEventListener('input', e => {
+  if (e.target.id === 'libSearch'){
+    librarySearch = e.target.value;
+    const pos = e.target.selectionStart;
+    renderLibrary();
+    const input = $('libSearch');
+    if (input){ input.focus(); input.setSelectionRange(pos, pos); }
+  }
+});
+
+/* 悬浮详情 */
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest('.card');
+  if (!el || !el.dataset.kind) return;
+  const c = findCardFromEl(el);
+  if (!c) return;
+  $('tooltip').innerHTML = tipHtml(c);
+  $('tooltip').style.display = 'block';
+});
+document.addEventListener('mousemove', e => {
+  const tip = $('tooltip');
+  if (tip.style.display !== 'block') return;
+  const pad = 14;
+  let left = e.clientX + pad;
+  let top = e.clientY + pad;
+  const rect = tip.getBoundingClientRect();
+  if (left + rect.width > window.innerWidth - 8) left = e.clientX - rect.width - pad;
+  if (top + rect.height > window.innerHeight - 8) top = window.innerHeight - rect.height - 8;
+  tip.style.left = Math.max(8, left) + 'px';
+  tip.style.top = Math.max(8, top) + 'px';
+});
+document.addEventListener('mouseout', e => {
+  const el = e.target.closest('.card');
+  if (el) $('tooltip').style.display = 'none';
+});
+
+loadState();
+</script>
+</body>
+</html>
