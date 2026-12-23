@@ -1,0 +1,59 @@
+# 授权声明（LICENSE）
+
+本项目包含两类内容，适用不同的授权条款。
+
+---
+
+## 1. 程序代码 —— MIT License
+
+包括 `engine.py`、`ai.py`、`play.py`、`server.py`、`simulate.py`、
+`static/` 下的前端代码，以及仓库内除第 2 节所列内容之外的所有文件。
+
+```
+MIT License
+
+Copyright (c) 2026 scp-cardgame contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 2. 游戏内容文本 —— CC BY-SA 3.0
+
+包括 `data/cards.json` 中的卡牌文本（卡面机制说明、风味文本、
+以及直接引用或改编 SCP 基金会条目的部分）。
+
+ SCP 基金会原作内容基于
+[知识共享 署名-相同方式共享 3.0 协议](https://creativecommons.org/licenses/by-sa/3.0/)
+发布。本项目的卡牌文本以相同方式共享，衍生作品须同样以 CC BY-SA 3.0 发布，
+并注明出处：
+
+> 本作品包含基于 [SCP基金会](https://scp-wiki.wikidot.com/) 内容的创作，
+> 原作版权归 SCP基金会 所有，依 CC BY-SA 3.0 提供。
+
+---
+
+## 3. 重要限制
+
+- **SCP-173 的原始图像**（Izumi Kato 创作的 *Untitled 2004*）**不属于**
+  SCP 基金的 CC 授权范围。本项目**不包含**该图像，也不允许在衍生作品中
+  加入它。
+- SCP 名称、编号与条目概念版权归 SCP 基金会，依 CC BY-SA 使用。
+- 本项目为**非商业**同人创作，与 SCP 基金会无官方关联。
