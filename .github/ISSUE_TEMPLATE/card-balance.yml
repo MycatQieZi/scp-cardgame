@@ -1,0 +1,40 @@
+name: 卡牌 / 协议问题
+description: 某只异常的收容协议行为与描述不符，或数值明显失衡
+labels: ["平衡性", "卡牌"]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: 涉及的卡牌
+      description: 卡 id（例如 scp-096）或卡名
+      placeholder: scp-2317
+    validations:
+      required: true
+  - type: textarea
+    id: expectation
+    attributes:
+      label: 卡面描述（玩家预期）
+      description: 把手牌悬停 / 详情里的协议说明贴上来
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际发生什么
+      description: 附对局日志片段更好（`log` 指令或网页右侧日志）
+      placeholder: |
+        T6 [基金会] 雕像 无人看管，扑向 异常 设施造成 5 点损伤
+        T7 [基金会] 雕像 收容失效 Lv.2，造成 6 点损伤（容量 12→6）
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: 可复现种子
+      description: 用 `python3 play.py --seed N` 或网页 /api/new 的 seed
+      placeholder: "42"
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 你建议怎么调
+      placeholder: 觉得 breach_step 太大，或者应该允许一次免费补看护……

@@ -1,0 +1,46 @@
+name: 新卡提案
+description: 想加一只新的异常，或者给现有卡换一套专属协议
+labels: ["新内容", "卡牌"]
+body:
+  - type: input
+    id: scp
+    attributes:
+      label: 对应 SCP 条目
+      description: 编号与标题
+      placeholder: SCP-939 千喉之兽
+    validations:
+      required: true
+  - type: textarea
+    id: canon
+    attributes:
+      label: 原作里它最要命的行为是什么
+      description: 一句话。机制必须从这里长出来，而不是先定数值再找理由。
+    validations:
+      required: true
+  - type: textarea
+    id: mechanic
+    attributes:
+      label: 你希望它在局内怎么运作
+      description: |
+        越具体越好：什么时候扣血、什么时候加压、被什么反制手段克制。
+        注意 CONTRIBUTING 的支柱 2 —— 它不能只是现有协议换个数字。
+    validations:
+      required: true
+  - type: dropdown
+    id: reuse
+    attributes:
+      label: 能否复用现有协议？
+      description: 见 RULES.md 第三节协议速查表
+      options:
+        - 不能，需要新增协议类型
+        - 能，用现有的（请注明哪个）
+        - 不确定
+    validations:
+      required: true
+  - type: textarea
+    id: counterplay
+    attributes:
+      label: 对手应该怎么应对
+      description: 没有解法的卡不进卡池
+    validations:
+      required: true

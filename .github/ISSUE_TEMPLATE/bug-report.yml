@@ -1,0 +1,39 @@
+name: Bug 反馈
+description: 报错、卡死、状态显示错误、非法操作被接受
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 在哪个界面遇到
+      options:
+        - Web（server.py）
+        - 命令行（play.py）
+        - 模拟（simulate.py）
+        - 直接调用引擎 API
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 带 seed 最好，能直接跑通的那种
+      placeholder: |
+        1. python3 play.py --seed 42
+        2. play 3
+        3. watch 5 0
+        4. 报错：...
+    validations:
+      required: true
+  - type: textarea
+    id: traceback
+    attributes:
+      label: 完整报错 / 日志
+      render: text
+      placeholder: Traceback (most recent call last): ...
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: `python3 -V` 输出与操作系统
+      placeholder: "Python 3.12.7 / macOS 15.1"

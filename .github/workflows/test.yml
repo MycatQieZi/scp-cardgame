@@ -1,0 +1,48 @@
+name: 测试与平衡回归
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: 单元测试
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: 语法编译检查
+        run: |
+          python -m compileall -q engine.py ai.py play.py server.py simulate.py tests
+
+      - name: 运行单元测试
+        run: python -m unittest discover -s tests -v
+
+  balance:
+    name: 平衡性冒烟
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 跑 150 局冒烟模拟
+        run: python simulate.py --games 150 | tee balance.txt
+      - name: 上传模拟结果
+        uses: actions/upload-artifact@v4
+        with:
+          name: balance-report
+          path: balance.txt
