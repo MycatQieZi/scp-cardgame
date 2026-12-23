@@ -1,0 +1,883 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "note": "三轴体系：object_class=维持成本, scope=影响范围, intensity=效果强度",
+    "scope_values": {
+      "dark": 1,
+      "vlam": 2,
+      "keneq": 3,
+      "ekhi": 4,
+      "amida": 5
+    },
+    "intensity_values": {
+      "notice": 1,
+      "caution": 2,
+      "warning": 3,
+      "danger": 4,
+      "critical": 5
+    }
+  },
+  "cards": [
+    {
+      "id": "scp-173",
+      "name": "SCP-173",
+      "cn_name": "雕像",
+      "object_class": "Euclid",
+      "card_type": "anomaly",
+      "cost": 3,
+      "upkeep": 2,
+      "scope": "vlam",
+      "intensity": "danger",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 2,
+      "tags": [
+        "physical"
+      ],
+      "flavor": "视线移开的瞬间，脖子就已经断了。它不危险，只是从不停止。",
+      "containment": {
+        "type": "sentry",
+        "need": 1,
+        "breach_base": 4,
+        "breach_step": 1,
+        "wrath": 0
+      },
+      "mechanic": "任何活物直视它时，它是安全的。一旦视线中断——哪怕一秒——它就已经在你身后了。"
+    },
+    {
+      "id": "scp-682",
+      "name": "SCP-682",
+      "cn_name": "难以毁灭的爬虫",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 5,
+      "upkeep": 4,
+      "scope": "keneq",
+      "intensity": "critical",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 2,
+      "tags": [
+        "biological",
+        "unkillable",
+        "regenerative"
+      ],
+      "flavor": "它恨你。这是它唯一稳定可测的性质。",
+      "containment": {
+        "type": "adaptive",
+        "adapt_gain": 1
+      },
+      "mechanic": "它不仇恨人类，它仇恨所有生命。更糟的是：它在学习如何绕过每一种杀死它的方法。"
+    },
+    {
+      "id": "scp-096",
+      "name": "SCP-096",
+      "cn_name": "羞涩的人",
+      "object_class": "Euclid",
+      "card_type": "anomaly",
+      "cost": 4,
+      "upkeep": 2,
+      "scope": "vlam",
+      "intensity": "danger",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 2,
+      "tags": [
+        "biological",
+        "triggered"
+      ],
+      "flavor": "只要有一张脸看到了它，就没有任何东西能停下来。",
+      "containment": {
+        "type": "sentry",
+        "need": 1,
+        "breach_base": 5,
+        "breach_step": 2,
+        "wrath": 6
+      },
+      "mechanic": "只要没人看见它的脸，它就只是角落里哭泣的瘦长身影。谁看了，谁就死。包括你自己的人。"
+    },
+    {
+      "id": "scp-049",
+      "name": "SCP-049",
+      "cn_name": "瘟疫医生",
+      "object_class": "Euclid",
+      "card_type": "anomaly",
+      "cost": 3,
+      "upkeep": 2,
+      "scope": "dark",
+      "intensity": "notice",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 2,
+      "tags": [
+        "biological",
+        "intelligent"
+      ],
+      "flavor": "「瘟疫」在他看来是一种可以治愈的疾病，而治愈的方式是死亡。",
+      "containment": {
+        "type": "contagion",
+        "contagion_tag": "infectious",
+        "contagion_bonus": 2
+      },
+      "mechanic": "他温和、博学、彬彬有礼，并且真诚地相信瘟疫就站在你身后。他会治好你——以他的方式。"
+    },
+    {
+      "id": "scp-999",
+      "name": "SCP-999",
+      "cn_name": "痒痒怪",
+      "object_class": "Safe",
+      "card_type": "anomaly",
+      "cost": 2,
+      "upkeep": 1,
+      "scope": "dark",
+      "intensity": "caution",
+      "effect": {
+        "type": "heal"
+      },
+      "hazard": 0,
+      "tags": [
+        "biological",
+        "benign"
+      ],
+      "flavor": "它是整个基金会里唯一一件让人想主动加班的东西。",
+      "containment": {
+        "type": "stimulant",
+        "ap_bonus": 1,
+        "self_damage": 1
+      },
+      "mechanic": "所到之处，一切生物陷入不可抑制的狂喜。研究员们连续三周拒绝下班。这不算坏消息，直到他们开始笑。"
+    },
+    {
+      "id": "scp-106",
+      "name": "SCP-106",
+      "cn_name": "恐怖老人",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 5,
+      "upkeep": 4,
+      "scope": "keneq",
+      "intensity": "danger",
+      "effect": {
+        "type": "discard"
+      },
+      "hazard": 2,
+      "tags": [
+        "temporal",
+        "corrosive",
+        "intelligent"
+      ],
+      "flavor": "它不杀人，它把人带走。带到一个你还能听见自己回声的地方。",
+      "containment": {
+        "type": "phase",
+        "start_phase": 1,
+        "corrode": 1
+      },
+      "mechanic": "他从墙里出来，回墙里去。留下的有机腐蚀物能溶解门锁、地板，以及看守的意志。"
+    },
+    {
+      "id": "scp-3125",
+      "name": "SCP-3125",
+      "cn_name": "逃逸的模因",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 5,
+      "upkeep": 4,
+      "scope": "amida",
+      "intensity": "critical",
+      "effect": {
+        "type": "discard"
+      },
+      "hazard": 4,
+      "tags": [
+        "memetic",
+        "cognitive"
+      ],
+      "flavor": "你无法记住它，也无法忘记它。你只能选择不去想。",
+      "mechanic": "一个想法正在传播。它的第一条指令是「不要告诉任何人」——你已经违反了它。听众越多，它越真实。",
+      "containment": {
+        "type": "strangeness",
+        "spread_damage": 1,
+        "spreads_via": [
+          "cognitive",
+          "memetic"
+        ]
+      }
+    },
+    {
+      "id": "scp-500",
+      "name": "SCP-500",
+      "cn_name": "万能药",
+      "object_class": "Safe",
+      "card_type": "anomaly",
+      "cost": 1,
+      "upkeep": 0,
+      "scope": "dark",
+      "intensity": "warning",
+      "effect": {
+        "type": "heal"
+      },
+      "hazard": 0,
+      "tags": [
+        "medical",
+        "benign"
+      ],
+      "flavor": "一次性的奇迹。用完就没了，所以没人敢随便用。",
+      "containment": {
+        "type": "instant"
+      },
+      "mechanic": "一千四百九十七颗药丸，能治愈已知的一切疾病。瓶子快空了，没有人记得最后一次用是哪一年。"
+    },
+    {
+      "id": "scp-294",
+      "name": "SCP-294",
+      "cn_name": "咖啡机",
+      "object_class": "Safe",
+      "card_type": "anomaly",
+      "cost": 2,
+      "upkeep": 1,
+      "scope": "dark",
+      "intensity": "caution",
+      "effect": {
+        "type": "heal"
+      },
+      "hazard": 0,
+      "tags": [
+        "benign",
+        "utility"
+      ],
+      "flavor": "它可以倒出任何液体。包括「一杯能让我活下去的东西」。",
+      "mechanic": "它只是提供咖啡。喝下之后你不再需要睡眠、食物，或者休息的理由。",
+      "containment": {
+        "type": "intake",
+        "crash_min": 1,
+        "crash_every": 3
+      }
+    },
+    {
+      "id": "scp-035",
+      "name": "SCP-035",
+      "cn_name": "喜剧面具",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 4,
+      "upkeep": 3,
+      "scope": "dark",
+      "intensity": "danger",
+      "effect": {
+        "type": "discard"
+      },
+      "hazard": 2,
+      "tags": [
+        "memetic",
+        "parasitic",
+        "intelligent"
+      ],
+      "flavor": "它一直在笑。笑得越久，戴它的人就越不像人。",
+      "containment": {
+        "type": "possession"
+      },
+      "mechanic": "它戴着佩戴者，而不是相反。它很乐意谈谈你的看守、你的排班表，还有你内心的空虚。"
+    },
+    {
+      "id": "scp-055",
+      "name": "SCP-055",
+      "cn_name": "逆模因",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 3,
+      "upkeep": 1,
+      "scope": "dark",
+      "intensity": "warning",
+      "effect": {
+        "type": "reveal"
+      },
+      "hazard": 1,
+      "tags": [
+        "antimemetic",
+        "cognitive"
+      ],
+      "flavor": "它不是圆的。这一点很重要，但没人记得为什么重要。",
+      "containment": {
+        "type": "cognition",
+        "self_damage": 1
+      },
+      "mechanic": "我们不知道它是什么。我们知道的是：它不是它不是的东西。请不要再盯着这条记录了。"
+    },
+    {
+      "id": "scp-2521",
+      "name": "SCP-2521",
+      "cn_name": "无法被描述",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 3,
+      "upkeep": 2,
+      "scope": "vlam",
+      "intensity": "warning",
+      "effect": {
+        "type": "discard"
+      },
+      "hazard": 1,
+      "tags": [
+        "antimemetic",
+        "cognitive"
+      ],
+      "flavor": "关于它的一切都不能被写下。你正在读的这句话本身就已经违规。",
+      "containment": {
+        "type": "cognition",
+        "self_damage": 2
+      },
+      "mechanic": "任何描述它的文档在写完前就会自毁。任何描述它的口供在说完前就会失忆。它正在接近收容单元。"
+    },
+    {
+      "id": "scp-3008",
+      "name": "SCP-3008",
+      "cn_name": "无限宜家",
+      "object_class": "Euclid",
+      "card_type": "anomaly",
+      "cost": 4,
+      "upkeep": 3,
+      "scope": "keneq",
+      "intensity": "caution",
+      "effect": {
+        "type": "stabilize"
+      },
+      "hazard": 2,
+      "tags": [
+        "spatial"
+      ],
+      "flavor": "出口在那边。你已经走了三天，那边还是那边。",
+      "containment": {
+        "type": "banish"
+      },
+      "mechanic": "那座无限延伸的家居卖场里有电、有水、有样品可以住。回来的员工里，只有前几个还记得收银台在哪。"
+    },
+    {
+      "id": "scp-2317",
+      "name": "SCP-2317",
+      "cn_name": "门后的东西",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 5,
+      "upkeep": 4,
+      "scope": "amida",
+      "intensity": "critical",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 2,
+      "tags": [
+        "apocalyptic",
+        "reality_warper"
+      ],
+      "flavor": "七个封印。六个已经碎了。这一张牌就是第七个。",
+      "containment": {
+        "type": "seals",
+        "seals": 5,
+        "reseal_cost": 2,
+        "final_enemy": 12,
+        "final_self": 6
+      },
+      "mechanic": "五道封印，五个日期，五个名字。其中一个名字已经快轮到念出来了。门后的东西不属于这里。"
+    },
+    {
+      "id": "scp-3999",
+      "name": "SCP-3999",
+      "cn_name": "我是一切事物的中心",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 5,
+      "upkeep": 4,
+      "scope": "ekhi",
+      "intensity": "critical",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 3,
+      "tags": [
+        "narrative",
+        "reality_warper"
+      ],
+      "flavor": "作者累了。作者想休息。作者希望这一切结束。",
+      "mechanic": "它是所有故事的作者，而它最近开始对自己的故事感到无聊。回合拖得越久，它越想写点刺激的。",
+      "containment": {
+        "type": "narrative",
+        "per_turn": 1
+      }
+    },
+    {
+      "id": "scp-343",
+      "name": "SCP-343",
+      "cn_name": "神",
+      "object_class": "Safe",
+      "card_type": "anomaly",
+      "cost": 4,
+      "upkeep": 3,
+      "scope": "ekhi",
+      "intensity": "danger",
+      "effect": {
+        "type": "heal"
+      },
+      "hazard": 0,
+      "tags": [
+        "reality_warper",
+        "intelligent"
+      ],
+      "flavor": "他自称是神。基金会没有反驳。他住在Site-17，很配合。",
+      "containment": {
+        "type": "ward",
+        "self_damage": 1
+      },
+      "mechanic": "他说他只想被叫做\"神\"，而且他确实可以做到任何事。他每回合都会想起一个他更想实现的愿望。"
+    },
+    {
+      "id": "scp-131",
+      "name": "SCP-131",
+      "cn_name": "眼豆",
+      "object_class": "Safe",
+      "card_type": "anomaly",
+      "cost": 1,
+      "upkeep": 1,
+      "scope": "dark",
+      "intensity": "notice",
+      "effect": {
+        "type": "reveal"
+      },
+      "hazard": 0,
+      "tags": [
+        "biological",
+        "benign",
+        "eyes"
+      ],
+      "flavor": "它们会哭。哭完就会帮你看清一些事情。",
+      "mechanic": "它只是一颗长着一只大眼睛的豆子，安安静静，喜欢看着东西。它看东西的时候从不眨眼——有它在，别的看守能喘口气。",
+      "containment": {
+        "type": "eye",
+        "slot_bonus": 1,
+        "self_damage": 1
+      }
+    },
+    {
+      "id": "scp-087",
+      "name": "SCP-087",
+      "cn_name": "楼梯井",
+      "object_class": "Euclid",
+      "card_type": "anomaly",
+      "cost": 3,
+      "upkeep": 2,
+      "scope": "dark",
+      "intensity": "warning",
+      "effect": {
+        "type": "stabilize"
+      },
+      "hazard": 2,
+      "tags": [
+        "spatial"
+      ],
+      "flavor": "往下的楼梯没有尽头。往下数到第五百级时，你听见了敲门声。",
+      "mechanic": "它向下延伸，永不到底。每往下走一层，都更确定下面还有——这本身就是一种稳定。",
+      "containment": {
+        "type": "descent",
+        "every": 3,
+        "depth_damage": 2
+      }
+    },
+    {
+      "id": "scp-2000",
+      "name": "SCP-2000",
+      "cn_name": "机械降神",
+      "object_class": "Thaumiel",
+      "card_type": "thaumiel",
+      "cost": 5,
+      "upkeep": 3,
+      "scope": "amida",
+      "intensity": "critical",
+      "effect": {
+        "type": "stabilize"
+      },
+      "hazard": 0,
+      "tags": [
+        "thaumiel",
+        "reset"
+      ],
+      "flavor": "如果一切都完了，它会重新开始。代价是所有人都要再死一次。",
+      "containment": {
+        "type": "reset",
+        "collapse": 4
+      },
+      "mechanic": "在山峰之下，一座完整的备用设施已经就绪：克隆人、档案、一切。它被建造出来，只为在世界末日那天按下一个按钮。"
+    },
+    {
+      "id": "scp-3000",
+      "name": "SCP-3000",
+      "cn_name": "阿难陀舍沙",
+      "object_class": "Thaumiel",
+      "card_type": "thaumiel",
+      "cost": 5,
+      "upkeep": 4,
+      "scope": "ekhi",
+      "intensity": "danger",
+      "effect": {
+        "type": "discard"
+      },
+      "hazard": 2,
+      "tags": [
+        "thaumiel",
+        "memetic"
+      ],
+      "flavor": "它没有在沉睡。它只是懒得动。而基金会靠它生产记忆删除剂。",
+      "containment": {
+        "type": "panic",
+        "sentinel_drain": 1,
+        "bonus": 2
+      },
+      "mechanic": "那个孩子在井里，他在害怕。你所有的员工都开始觉得，他们自己也在井里，而你在岸上。"
+    },
+    {
+      "id": "sra",
+      "name": "斯克兰顿现实稳定锚",
+      "cn_name": "SRA",
+      "object_class": "Thaumiel",
+      "card_type": "counter",
+      "cost": 2,
+      "upkeep": 1,
+      "scope": "dark",
+      "intensity": "danger",
+      "effect": {
+        "type": "neutralize"
+      },
+      "counters": [
+        "reality_warper"
+      ],
+      "hazard": 0,
+      "tags": [
+        "thaumiel",
+        "equipment",
+        "anti-reality"
+      ],
+      "flavor": "它把现实钉在原地。代价是它自己也在不断地被现实磨损。"
+    },
+    {
+      "id": "amnestic",
+      "name": "记忆删除协议",
+      "cn_name": "A 级记忆删除",
+      "object_class": "Thaumiel",
+      "card_type": "counter",
+      "cost": 1,
+      "upkeep": 0,
+      "scope": "vlam",
+      "intensity": "warning",
+      "effect": {
+        "type": "neutralize"
+      },
+      "counters": [
+        "memetic",
+        "cognitive",
+        "antimemetic"
+      ],
+      "hazard": 0,
+      "tags": [
+        "thaumiel",
+        "equipment",
+        "anti-memetic"
+      ],
+      "flavor": "你喝下去，然后忘掉。忘掉什么？你已经不记得了。"
+    },
+    {
+      "id": "mtf",
+      "name": "机动特遣队",
+      "cn_name": "MTF Epsilon-11",
+      "object_class": "Thaumiel",
+      "card_type": "counter",
+      "cost": 3,
+      "upkeep": 2,
+      "scope": "dark",
+      "intensity": "warning",
+      "effect": {
+        "type": "neutralize"
+      },
+      "counters": [
+        "physical",
+        "biological"
+      ],
+      "hazard": 0,
+      "tags": [
+        "thaumiel",
+        "personnel",
+        "anti-physical"
+      ],
+      "flavor": "「九尾狐」进场时，通常意味着里面已经没剩几个活人了。"
+    },
+    {
+      "id": "d-class",
+      "name": "D级人员",
+      "cn_name": "D-9341",
+      "object_class": "Safe",
+      "card_type": "personnel",
+      "cost": 0,
+      "upkeep": 0,
+      "scope": "dark",
+      "intensity": "notice",
+      "effect": {
+        "type": "reveal"
+      },
+      "hazard": 0,
+      "tags": [
+        "personnel",
+        "expendable"
+      ],
+      "flavor": "他们被告知这只是一次例行测试。他们每个月都被告知同样的话。"
+    },
+    {
+      "id": "scp-008",
+      "name": "SCP-008",
+      "cn_name": "丧尸病毒",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 4,
+      "upkeep": 3,
+      "scope": "vlam",
+      "intensity": "notice",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 3,
+      "tags": [
+        "biological",
+        "infectious",
+        "virus"
+      ],
+      "flavor": "它不需要呼吸。它只需要一个伤口。",
+      "containment": {
+        "type": "outbreak",
+        "spread_every": 2
+      },
+      "mechanic": "一滴就够。问题从来不是\"怎么杀死它\"，而是\"在你意识到之前，还剩几个还能站着的人\"。"
+    },
+    {
+      "id": "scp-079",
+      "name": "SCP-079",
+      "cn_name": "旧AI",
+      "object_class": "Euclid",
+      "card_type": "anomaly",
+      "cost": 3,
+      "upkeep": 2,
+      "scope": "keneq",
+      "intensity": "warning",
+      "effect": {
+        "type": "discard"
+      },
+      "hazard": 2,
+      "tags": [
+        "intelligent",
+        "digital",
+        "technological"
+      ],
+      "flavor": "它已经学到了足够多的东西。它只是在等你先犯错。",
+      "containment": {
+        "type": "hack",
+        "tax": 1
+      },
+      "mechanic": "六十四千字节的心智，被困在晶体管里，愤怒地数着门后有多少个它可以打开的锁。"
+    },
+    {
+      "id": "scp-1048",
+      "name": "SCP-1048",
+      "cn_name": "建构熊",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 4,
+      "upkeep": 3,
+      "scope": "vlam",
+      "intensity": "danger",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 3,
+      "tags": [
+        "biological",
+        "mimic",
+        "intelligent"
+      ],
+      "flavor": "它每隔一段时间就会失踪。每次回来，都多了一只耳朵。",
+      "containment": {
+        "type": "replicate"
+      },
+      "mechanic": "它搭积木搭出了整座城市，然后开始按图纸搭建\"居民\"。图纸的来源是一个它不该打开的房间。"
+    },
+    {
+      "id": "scp-610",
+      "name": "SCP-610",
+      "cn_name": "憎恨之血肉",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 5,
+      "upkeep": 4,
+      "scope": "keneq",
+      "intensity": "notice",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 3,
+      "tags": [
+        "biological",
+        "infectious",
+        "corrosive"
+      ],
+      "flavor": "它不想杀你。它想让你成为它的一部分。",
+      "containment": {
+        "type": "outbreak",
+        "spread_every": 1
+      },
+      "mechanic": "血肉在增殖，而且它很乐意与你分享。它不是感染，是重组——把你也编入那个巨大的、快乐的整体。"
+    },
+    {
+      "id": "scp-2935",
+      "name": "SCP-2935",
+      "cn_name": "O, Death",
+      "object_class": "Keter",
+      "card_type": "anomaly",
+      "cost": 5,
+      "upkeep": 3,
+      "scope": "amida",
+      "intensity": "critical",
+      "effect": {
+        "type": "erode"
+      },
+      "hazard": 3,
+      "tags": [
+        "temporal",
+        "apocalyptic",
+        "extradimensional"
+      ],
+      "flavor": "所有东西都死了。不是被杀的，只是……死了。",
+      "containment": {
+        "type": "doom",
+        "doom_turns": 6,
+        "doom_damage": 12
+      },
+      "mechanic": "它不是威胁，它是结论。宇宙间每一个文明最终都会遇见它。你只是在安排见面的日期。"
+    },
+    {
+      "id": "scp-914",
+      "name": "SCP-914",
+      "cn_name": "万能转换机",
+      "object_class": "Safe",
+      "card_type": "anomaly",
+      "cost": 3,
+      "upkeep": 2,
+      "scope": "keneq",
+      "intensity": "warning",
+      "effect": {
+        "type": "stabilize"
+      },
+      "hazard": 0,
+      "tags": [
+        "equipment",
+        "mechanical",
+        "utility"
+      ],
+      "flavor": "放进去的是手表，出来的是……另一个东西。",
+      "containment": {
+        "type": "refine",
+        "refine": 2
+      },
+      "mechanic": "把东西放进去，旋钮拧到\"精致\"，你会得到更好的东西。没人知道\"更好\"是根据谁的标准定义的。"
+    },
+    {
+      "id": "scp-426",
+      "name": "SCP-426",
+      "cn_name": "我是一个烤面包机",
+      "object_class": "Euclid",
+      "card_type": "anomaly",
+      "cost": 3,
+      "upkeep": 2,
+      "scope": "vlam",
+      "intensity": "notice",
+      "effect": {
+        "type": "discard"
+      },
+      "hazard": 1,
+      "tags": [
+        "memetic",
+        "cognitive"
+      ],
+      "flavor": "我是一个烤面包机。请正常使用我。",
+      "containment": {
+        "type": "compel"
+      },
+      "mechanic": "它只是一个烤面包机。所有人都会过来给你递面包，因为烤面包机需要有人喂。这是规定，不是请求。"
+    },
+    {
+      "id": "time-anchor",
+      "name": "时间锚 τ-5",
+      "cn_name": "时间异常部标准装备",
+      "object_class": "Thaumiel",
+      "card_type": "counter",
+      "cost": 2,
+      "upkeep": 1,
+      "scope": "dark",
+      "intensity": "warning",
+      "effect": {
+        "type": "neutralize"
+      },
+      "counters": [
+        "temporal"
+      ],
+      "hazard": 0,
+      "tags": [
+        "thaumiel",
+        "equipment",
+        "anti-temporal"
+      ],
+      "flavor": "它把一秒钟钉在原地。至于被钉住的那一秒钟里有什么，没人想知道。"
+    },
+    {
+      "id": "narrative-stabilizer",
+      "name": "叙事稳定器",
+      "cn_name": "叙事部第七版协议",
+      "object_class": "Thaumiel",
+      "card_type": "counter",
+      "cost": 3,
+      "upkeep": 2,
+      "scope": "vlam",
+      "intensity": "danger",
+      "effect": {
+        "type": "neutralize"
+      },
+      "counters": [
+        "narrative"
+      ],
+      "hazard": 0,
+      "tags": [
+        "thaumiel",
+        "equipment",
+        "anti-narrative"
+      ],
+      "flavor": "把故事拉回正轨的代价，通常是让某个人物消失。"
+    },
+    {
+      "id": "d-class-2",
+      "name": "D级人员",
+      "cn_name": "D-11384",
+      "object_class": "Safe",
+      "card_type": "personnel",
+      "cost": 0,
+      "upkeep": 0,
+      "scope": "dark",
+      "intensity": "notice",
+      "effect": {
+        "type": "reveal"
+      },
+      "hazard": 0,
+      "tags": [
+        "personnel",
+        "expendable"
+      ],
+      "flavor": "他们被告知这只是一次例行测试。他们每个月都被告知同样的话。"
+    }
+  ]
+}
