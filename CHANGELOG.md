@@ -51,5 +51,5 @@
   强即危险的压力机制、背面朝下的信息不对称、Thaumiel 标签克制。
 - 命令行对局、三种风格的 AI、批量平衡模拟脚本。
 
-[0.2.0]: https://github.com/MycatQieZi/scp-cardgame/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/MycatQieZi/scp-cardgame/releases/tag/v0.1.0
+[0.2.0]: https://github.com/MycatQieZi/scp-cardgame/releases/tag/v0.2.0
+[0.1.0]: #010---首版原型
